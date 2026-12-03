@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#581845" />
+<title>Sankrant Saaj · Handcrafted Jewellery</title>
+<meta name="description" content="Handcrafted Indian jewellery by Mugdha Kelkar — full sets, necklaces, earrings, bangles and accessories." />
+<!-- Link preview when the site is shared on WhatsApp / social media -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Sankrant Saaj · Handcrafted Jewellery" />
+<meta property="og:description" content="Handcrafted jewellery by Mugdha Kelkar — full sets, necklaces, earrings, bangles & more. Order on WhatsApp: +91-9822038923" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23581845'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23D4AF37'%3ES%3C/text%3E%3C/svg%3E" />
+
+<!-- Fonts: Cormorant Garamond (luxury serif), Jost (clean sans), Tiro Devanagari Marathi + Mukta (Marathi) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // Guarded so the page still works if the Tailwind CDN fails to load.
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine:  { DEFAULT: '#581845', dark: '#3A0E2D', light: '#7A2A5F' },
+            gold:  { DEFAULT: '#D4AF37', soft: '#E9D48B', deep: '#A8831F' },
+            ivory: '#FAF9F6',
+            cream: '#F3ECDF',
+            charcoal: '#2A2626'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Tiro Devanagari Marathi"', 'Georgia', 'serif'],
+            sans:  ['Jost', 'Mukta', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  }
+</script>
+
+<style>
+  /* View switching — our own class, independent of Tailwind, so it always works */
+  .is-hidden { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #FAF9F6; color: #2A2626; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; cursor: pointer; border-width: 0; border-style: solid; background: none; padding: 0; color: inherit; }
+  button:focus-visible, a:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
+
+  /* Gold gradient text */
+  .gold-text {
+    background: linear-gradient(100deg, #A8831F 0%, #E9D48B 35%, #D4AF37 55%, #F5E6A8 75%, #A8831F 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Welcome screen background */
+  .welcome-bg {
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(212,175,55,.18) 0%, rgba(212,175,55,0) 55%),
+      radial-gradient(ellipse at 50% 120%, #7A2A5F 0%, rgba(122,42,95,0) 60%),
+      linear-gradient(180deg, #3A0E2D 0%, #581845 55%, #3A0E2D 100%);
+  }
+
+  /* Primary gold button */
+  .btn-gold {
+    background: linear-gradient(135deg, #E9D48B 0%, #D4AF37 45%, #B8922A 100%);
+    color: #3A0E2D;
+    box-shadow: 0 10px 30px -10px rgba(212,175,55,.65), inset 0 1px 0 rgba(255,255,255,.5);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-gold:active { transform: scale(.98); }
+  @media (hover:hover) { .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(212,175,55,.8), inset 0 1px 0 rgba(255,255,255,.5); } }
+
+  .btn-ghost-gold {
+    border: 1.5px solid rgba(212,175,55,.85);
+    color: #F5E6A8;
+    background: rgba(255,255,255,.04);
+    backdrop-filter: blur(4px);
+    transition: transform .2s ease, background .2s ease;
+  }
+  .btn-ghost-gold:active { transform: scale(.98); }
+  @media (hover:hover) { .btn-ghost-gold:hover { background: rgba(212,175,55,.12); transform: translateY(-2px); } }
+
+  /* Ornamental divider */
+  .divider { display:flex; align-items:center; gap:.75rem; color:#D4AF37; }
+  .divider::before, .divider::after { content:""; height:1px; flex:1; background: linear-gradient(90deg, transparent, currentColor, transparent); }
+
+  /* Card lift */
+  .lift { transition: transform .25s ease, box-shadow .25s ease; }
+  @media (hover:hover) { .lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(88,24,69,.35); } }
+  .lift:active { transform: scale(.985); }
+
+  /* Horizontal swipe rows */
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .collection-section { scroll-margin-top: 140px; }
+
+  /* Page transitions */
+  .view-enter { animation: fadeUp .55s cubic-bezier(.2,.7,.2,1) both; }
+  .stagger > * { animation: fadeUp .6s cubic-bezier(.2,.7,.2,1) both; }
+  .stagger > *:nth-child(1){animation-delay:.05s} .stagger > *:nth-child(2){animation-delay:.12s}
+  .stagger > *:nth-child(3){animation-delay:.19s} .stagger > *:nth-child(4){animation-delay:.26s}
+  .stagger > *:nth-child(5){animation-delay:.33s} .stagger > *:nth-child(6){animation-delay:.40s}
+  .stagger > *:nth-child(n+7){animation-delay:.45s}
+  @keyframes fadeUp { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
+
+  .spin-slow { animation: spin 120s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .shimmer { animation: shimmer 6s ease-in-out infinite; background-size: 200% auto; }
+  @keyframes shimmer { 0%,100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+  .pop { animation: pop .35s ease; }
+  @keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.35)} 100%{transform:scale(1)} }
+
+  /* Toast */
+  #toast { transition: opacity .25s ease, transform .25s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .view-enter, .stagger > *, .spin-slow, .shimmer, .pop { animation: none !important; }
+  }
+
+  /* Devanagari needs a touch more line height */
+  :lang(mr) p, :lang(mr) span { line-height: 1.7; }
+  /* Letter-spacing breaks Devanagari letters apart, so switch it off on Marathi pages */
+  :lang(mr) [class*="tracking-"] { letter-spacing: 0 !important; }
+  .safe-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+</style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+<noscript>
+  <p style="padding:2rem;text-align:center;font-family:sans-serif">Please enable JavaScript to view this catalogue.</p>
+</noscript>
+
+<!-- ===================== VIEW 1: Welcome (bilingual gate) ===================== -->
+<section id="view-welcome" class="welcome-bg relative min-h-[100svh] flex items-center justify-center overflow-hidden px-5 py-10"></section>
+
+<!-- ===================== VIEWS 2–4: Site (home, product, shortlist) ===================== -->
+<div id="view-site" class="is-hidden">
+  <div id="site-topbar" class="sticky top-0 z-50"></div>
+  <main>
+    <div id="view-home" class="is-hidden"></div>
+    <div id="view-product" class="is-hidden"></div>
+    <div id="view-shortlist" class="is-hidden"></div>
+  </main>
+  <footer id="site-footer"></footer>
+</div>
+
+<!-- Small "added to shortlist" message -->
+<div id="toast" role="status" aria-live="polite"
+     style="opacity:0; transform:translate(-50%, 12px); pointer-events:none"
+     class="fixed left-1/2 bottom-6 z-[60] px-4 py-2.5 rounded-full bg-wine-dark text-ivory text-sm shadow-lg border border-gold/40 whitespace-nowrap"></div>
+
+<script>
+/* ==========================================================================
+   ✏️  EDIT EVERYTHING HERE — no other part of the file needs changing.
+   ========================================================================== */
+
+const CONFIG = {
+  brand:        { en: 'Sankrant Saaj', mr: 'संक्रांत साज' },
+  tagline:      { en: 'Handcrafted Jewellery · Made with Love', mr: 'हाताने घडवलेले दागिने · प्रेमाने तयार केलेले' },
+  artisanName:  { en: 'Mugdha Kelkar', mr: 'मुग्धा केळकर' },
+
+  // Shown in the top bar. Write it however you like it to look.
+  phoneDisplay: '+91-9822038923',
+  // Same number, digits only, with country code (used for the WhatsApp links).
+  whatsapp:     '919822038923',
+
+  // Paste an image link (e.g. "https://.../mom.jpg") — leave '' to show the elegant placeholder.
+  artisanPhoto: '',
+};
+
+/* --------------------------------------------------------------------------
+   PRODUCTS  (all names, prices and descriptions below are DUMMY placeholders)
+   - code:  the unique product number shown to customers
+   - name:  English + Marathi name
+   - price: in rupees, numbers only
+   - desc:  the one-line description (English + Marathi)
+   - image: paste a photo link, or leave '' for the decorative placeholder
+   To add a product: copy one { ... } block and change it.
+   -------------------------------------------------------------------------- */
+
+/* Full sets: each set lists its pieces (necklace, earrings, bangles, accessory),
+   which customers can also order individually. */
+const SETS = [
+  { code: 'S1', name: { en: 'Full Set 1', mr: 'पूर्ण सेट १' }, price: 4900, image: '',
+    desc: { en: 'Dummy description — one line about this full set goes here.', mr: 'नमुना वर्णन — या पूर्ण सेटबद्दल एक ओळ येथे येईल.' },
+    parts: [
+      { code: 'SN1', kind: 'necklace', name: { en: 'Set 1 Necklace', mr: 'सेट १ हार' }, price: 1850, image: '' },
+      { code: 'SE1', kind: 'earrings', name: { en: 'Set 1 Earrings', mr: 'सेट १ झुमके' }, price: 890, image: '' },
+      { code: 'SB1', kind: 'bangles', name: { en: 'Set 1 Bangles', mr: 'सेट १ बांगड्या' }, price: 1650, image: '' },
+      { code: 'SA1', kind: 'accessory', name: { en: 'Set 1 Accessory', mr: 'सेट १ ॲक्सेसरी' }, price: 1200, image: '' },
+    ]
+  },
+  { code: 'S2', name: { en: 'Full Set 2', mr: 'पूर्ण सेट २' }, price: 4800, image: '',
+    desc: { en: 'Dummy description — one line about this full set goes here.', mr: 'नमुना वर्णन — या पूर्ण सेटबद्दल एक ओळ येथे येईल.' },
+    parts: [
+      { code: 'SN2', kind: 'necklace', name: { en: 'Set 2 Necklace', mr: 'सेट २ हार' }, price: 2800, image: '' },
+      { code: 'SE2', kind: 'earrings', name: { en: 'Set 2 Earrings', mr: 'सेट २ झुमके' }, price: 720, image: '' },
+      { code: 'SB2', kind: 'bangles', name: { en: 'Set 2 Bangles', mr: 'सेट २ बांगड्या' }, price: 1550, image: '' },
+      { code: 'SA2', kind: 'accessory', name: { en: 'Set 2 Accessory', mr: 'सेट २ ॲक्सेसरी' }, price: 380, image: '' },
+    ]
+  },
+  { code: 'S3', name: { en: 'Full Set 3', mr: 'पूर्ण सेट ३' }, price: 4050, image: '',
+    desc: { en: 'Dummy description — one line about this full set goes here.', mr: 'नमुना वर्णन — या पूर्ण सेटबद्दल एक ओळ येथे येईल.' },
+    parts: [
+      { code: 'SN3', kind: 'necklace', name: { en: 'Set 3 Necklace', mr: 'सेट ३ हार' }, price: 2200, image: '' },
+      { code: 'SE3', kind: 'earrings', name: { en: 'Set 3 Earrings', mr: 'सेट ३ झुमके' }, price: 480, image: '' },
+      { code: 'SB3', kind: 'bangles', name: { en: 'Set 3 Bangles', mr: 'सेट ३ बांगड्या' }, price: 950, image: '' },
+      { code: 'SA3', kind: 'accessory', name: { en: 'Set 3 Accessory', mr: 'सेट ३ ॲक्सेसरी' }, price: 950, image: '' },
+    ]
+  },
+  { code: 'S4', name: { en: 'Full Set 4', mr: 'पूर्ण सेट ४' }, price: 3800, image: '',
+    desc: { en: 'Dummy description — one line about this full set goes here.', mr: 'नमुना वर्णन — या पूर्ण सेटबद्दल एक ओळ येथे येईल.' },
+    parts: [
+      { code: 'SN4', kind: 'necklace', name: { en: 'Set 4 Necklace', mr: 'सेट ४ हार' }, price: 1650, image: '' },
+      { code: 'SE4', kind: 'earrings', name: { en: 'Set 4 Earrings', mr: 'सेट ४ झुमके' }, price: 690, image: '' },
+      { code: 'SB4', kind: 'bangles', name: { en: 'Set 4 Bangles', mr: 'सेट ४ बांगड्या' }, price: 1350, image: '' },
+      { code: 'SA4', kind: 'accessory', name: { en: 'Set 4 Accessory', mr: 'सेट ४ ॲक्सेसरी' }, price: 620, image: '' },
+    ]
+  },
+  { code: 'S5', name: { en: 'Full Set 5', mr: 'पूर्ण सेट ५' }, price: 4600, image: '',
+    desc: { en: 'Dummy description — one line about this full set goes here.', mr: 'नमुना वर्णन — या पूर्ण सेटबद्दल एक ओळ येथे येईल.' },
+    parts: [
+      { code: 'SN5', kind: 'necklace', name: { en: 'Set 5 Necklace', mr: 'सेट ५ हार' }, price: 2950, image: '' },
+      { code: 'SE5', kind: 'earrings', name: { en: 'Set 5 Earrings', mr: 'सेट ५ झुमके' }, price: 590, image: '' },
+      { code: 'SB5', kind: 'bangles', name: { en: 'Set 5 Bangles', mr: 'सेट ५ बांगड्या' }, price: 1150, image: '' },
+      { code: 'SA5', kind: 'accessory', name: { en: 'Set 5 Accessory', mr: 'सेट ५ ॲक्सेसरी' }, price: 520, image: '' },
+    ]
+  },
+  { code: 'S6', name: { en: 'Full Set 6', mr: 'पूर्ण सेट ६' }, price: 4800, image: '',
+    desc: { en: 'Dummy description — one line about this full set goes here.', mr: 'नमुना वर्णन — या पूर्ण सेटबद्दल एक ओळ येथे येईल.' },
+    parts: [
+      { code: 'SN6', kind: 'necklace', name: { en: 'Set 6 Necklace', mr: 'सेट ६ हार' }, price: 1990, image: '' },
+      { code: 'SE6', kind: 'earrings', name: { en: 'Set 6 Earrings', mr: 'सेट ६ झुमके' }, price: 820, image: '' },
+      { code: 'SB6', kind: 'bangles', name: { en: 'Set 6 Bangles', mr: 'सेट ६ बांगड्या' }, price: 1750, image: '' },
+      { code: 'SA6', kind: 'accessory', name: { en: 'Set 6 Accessory', mr: 'सेट ६ ॲक्सेसरी' }, price: 880, image: '' },
+    ]
+  },
+  { code: 'S7', name: { en: 'Full Set 7', mr: 'पूर्ण सेट ७' }, price: 4400, image: '',
+    desc: { en: 'Dummy description — one line about this full set goes here.', mr: 'नमुना वर्णन — या पूर्ण सेटबद्दल एक ओळ येथे येईल.' },
+    parts: [
+      { code: 'SN7', kind: 'necklace', name: { en: 'Set 7 Necklace', mr: 'सेट ७ हार' }, price: 2450, image: '' },
+      { code: 'SE7', kind: 'earrings', name: { en: 'Set 7 Earrings', mr: 'सेट ७ झुमके' }, price: 650, image: '' },
+      { code: 'SB7', kind: 'bangles', name: { en: 'Set 7 Bangles', mr: 'सेट ७ बांगड्या' }, price: 1450, image: '' },
+      { code: 'SA7', kind: 'accessory', name: { en: 'Set 7 Accessory', mr: 'सेट ७ ॲक्सेसरी' }, price: 450, image: '' },
+    ]
+  },
+  { code: 'S8', name: { en: 'Full Set 8', mr: 'पूर्ण सेट ८' }, price: 5050, image: '',
+    desc: { en: 'Dummy description — one line about this full set goes here.', mr: 'नमुना वर्णन — या पूर्ण सेटबद्दल एक ओळ येथे येईल.' },
+    parts: [
+      { code: 'SN8', kind: 'necklace', name: { en: 'Set 8 Necklace', mr: 'सेट ८ हार' }, price: 3200, image: '' },
+      { code: 'SE8', kind: 'earrings', name: { en: 'Set 8 Earrings', mr: 'सेट ८ झुमके' }, price: 550, image: '' },
+      { code: 'SB8', kind: 'bangles', name: { en: 'Set 8 Bangles', mr: 'सेट ८ बांगड्या' }, price: 1250, image: '' },
+      { code: 'SA8', kind: 'accessory', name: { en: 'Set 8 Accessory', mr: 'सेट ८ ॲक्सेसरी' }, price: 750, image: '' },
+    ]
+  },
+];
+
+const NECKLACES = [
+      { code: 'N1', name: { en: 'Necklace 1', mr: 'हार १' }, price: 2450, image: '',
+        desc: { en: 'Dummy description — one line about this necklace goes here.', mr: 'नमुना वर्णन — या हाराबद्दल एक ओळ येथे येईल.' } },
+      { code: 'N2', name: { en: 'Necklace 2', mr: 'हार २' }, price: 3200, image: '',
+        desc: { en: 'Dummy description — one line about this necklace goes here.', mr: 'नमुना वर्णन — या हाराबद्दल एक ओळ येथे येईल.' } },
+      { code: 'N3', name: { en: 'Necklace 3', mr: 'हार ३' }, price: 1850, image: '',
+        desc: { en: 'Dummy description — one line about this necklace goes here.', mr: 'नमुना वर्णन — या हाराबद्दल एक ओळ येथे येईल.' } },
+      { code: 'N4', name: { en: 'Necklace 4', mr: 'हार ४' }, price: 2800, image: '',
+        desc: { en: 'Dummy description — one line about this necklace goes here.', mr: 'नमुना वर्णन — या हाराबद्दल एक ओळ येथे येईल.' } },
+      { code: 'N5', name: { en: 'Necklace 5', mr: 'हार ५' }, price: 2200, image: '',
+        desc: { en: 'Dummy description — one line about this necklace goes here.', mr: 'नमुना वर्णन — या हाराबद्दल एक ओळ येथे येईल.' } },
+      { code: 'N6', name: { en: 'Necklace 6', mr: 'हार ६' }, price: 1650, image: '',
+        desc: { en: 'Dummy description — one line about this necklace goes here.', mr: 'नमुना वर्णन — या हाराबद्दल एक ओळ येथे येईल.' } },
+      { code: 'N7', name: { en: 'Necklace 7', mr: 'हार ७' }, price: 2950, image: '',
+        desc: { en: 'Dummy description — one line about this necklace goes here.', mr: 'नमुना वर्णन — या हाराबद्दल एक ओळ येथे येईल.' } },
+      { code: 'N8', name: { en: 'Necklace 8', mr: 'हार ८' }, price: 1990, image: '',
+        desc: { en: 'Dummy description — one line about this necklace goes here.', mr: 'नमुना वर्णन — या हाराबद्दल एक ओळ येथे येईल.' } },
+];
+
+const EARRINGS = [
+      { code: 'E1', name: { en: 'Earring 1', mr: 'झुमके १' }, price: 650, image: '',
+        desc: { en: 'Dummy description — one line about this earring goes here.', mr: 'नमुना वर्णन — या झुमक्यांबद्दल एक ओळ येथे येईल.' } },
+      { code: 'E2', name: { en: 'Earring 2', mr: 'झुमके २' }, price: 550, image: '',
+        desc: { en: 'Dummy description — one line about this earring goes here.', mr: 'नमुना वर्णन — या झुमक्यांबद्दल एक ओळ येथे येईल.' } },
+      { code: 'E3', name: { en: 'Earring 3', mr: 'झुमके ३' }, price: 890, image: '',
+        desc: { en: 'Dummy description — one line about this earring goes here.', mr: 'नमुना वर्णन — या झुमक्यांबद्दल एक ओळ येथे येईल.' } },
+      { code: 'E4', name: { en: 'Earring 4', mr: 'झुमके ४' }, price: 720, image: '',
+        desc: { en: 'Dummy description — one line about this earring goes here.', mr: 'नमुना वर्णन — या झुमक्यांबद्दल एक ओळ येथे येईल.' } },
+      { code: 'E5', name: { en: 'Earring 5', mr: 'झुमके ५' }, price: 480, image: '',
+        desc: { en: 'Dummy description — one line about this earring goes here.', mr: 'नमुना वर्णन — या झुमक्यांबद्दल एक ओळ येथे येईल.' } },
+      { code: 'E6', name: { en: 'Earring 6', mr: 'झुमके ६' }, price: 690, image: '',
+        desc: { en: 'Dummy description — one line about this earring goes here.', mr: 'नमुना वर्णन — या झुमक्यांबद्दल एक ओळ येथे येईल.' } },
+      { code: 'E7', name: { en: 'Earring 7', mr: 'झुमके ७' }, price: 590, image: '',
+        desc: { en: 'Dummy description — one line about this earring goes here.', mr: 'नमुना वर्णन — या झुमक्यांबद्दल एक ओळ येथे येईल.' } },
+      { code: 'E8', name: { en: 'Earring 8', mr: 'झुमके ८' }, price: 820, image: '',
+        desc: { en: 'Dummy description — one line about this earring goes here.', mr: 'नमुना वर्णन — या झुमक्यांबद्दल एक ओळ येथे येईल.' } },
+];
+
+const BANGLES = [
+      { code: 'B1', name: { en: 'Bangle 1', mr: 'बांगडी १' }, price: 1450, image: '',
+        desc: { en: 'Dummy description — one line about this bangle goes here.', mr: 'नमुना वर्णन — या बांगडीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'B2', name: { en: 'Bangle 2', mr: 'बांगडी २' }, price: 1250, image: '',
+        desc: { en: 'Dummy description — one line about this bangle goes here.', mr: 'नमुना वर्णन — या बांगडीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'B3', name: { en: 'Bangle 3', mr: 'बांगडी ३' }, price: 1650, image: '',
+        desc: { en: 'Dummy description — one line about this bangle goes here.', mr: 'नमुना वर्णन — या बांगडीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'B4', name: { en: 'Bangle 4', mr: 'बांगडी ४' }, price: 1550, image: '',
+        desc: { en: 'Dummy description — one line about this bangle goes here.', mr: 'नमुना वर्णन — या बांगडीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'B5', name: { en: 'Bangle 5', mr: 'बांगडी ५' }, price: 950, image: '',
+        desc: { en: 'Dummy description — one line about this bangle goes here.', mr: 'नमुना वर्णन — या बांगडीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'B6', name: { en: 'Bangle 6', mr: 'बांगडी ६' }, price: 1350, image: '',
+        desc: { en: 'Dummy description — one line about this bangle goes here.', mr: 'नमुना वर्णन — या बांगडीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'B7', name: { en: 'Bangle 7', mr: 'बांगडी ७' }, price: 1150, image: '',
+        desc: { en: 'Dummy description — one line about this bangle goes here.', mr: 'नमुना वर्णन — या बांगडीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'B8', name: { en: 'Bangle 8', mr: 'बांगडी ८' }, price: 1750, image: '',
+        desc: { en: 'Dummy description — one line about this bangle goes here.', mr: 'नमुना वर्णन — या बांगडीबद्दल एक ओळ येथे येईल.' } },
+];
+
+const ACCESSORIES = [
+      { code: 'A1', name: { en: 'Accessory 1', mr: 'ॲक्सेसरी १' }, price: 450, image: '',
+        desc: { en: 'Dummy description — one line about this accessory goes here.', mr: 'नमुना वर्णन — या ॲक्सेसरीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'A2', name: { en: 'Accessory 2', mr: 'ॲक्सेसरी २' }, price: 750, image: '',
+        desc: { en: 'Dummy description — one line about this accessory goes here.', mr: 'नमुना वर्णन — या ॲक्सेसरीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'A3', name: { en: 'Accessory 3', mr: 'ॲक्सेसरी ३' }, price: 1200, image: '',
+        desc: { en: 'Dummy description — one line about this accessory goes here.', mr: 'नमुना वर्णन — या ॲक्सेसरीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'A4', name: { en: 'Accessory 4', mr: 'ॲक्सेसरी ४' }, price: 380, image: '',
+        desc: { en: 'Dummy description — one line about this accessory goes here.', mr: 'नमुना वर्णन — या ॲक्सेसरीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'A5', name: { en: 'Accessory 5', mr: 'ॲक्सेसरी ५' }, price: 950, image: '',
+        desc: { en: 'Dummy description — one line about this accessory goes here.', mr: 'नमुना वर्णन — या ॲक्सेसरीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'A6', name: { en: 'Accessory 6', mr: 'ॲक्सेसरी ६' }, price: 620, image: '',
+        desc: { en: 'Dummy description — one line about this accessory goes here.', mr: 'नमुना वर्णन — या ॲक्सेसरीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'A7', name: { en: 'Accessory 7', mr: 'ॲक्सेसरी ७' }, price: 520, image: '',
+        desc: { en: 'Dummy description — one line about this accessory goes here.', mr: 'नमुना वर्णन — या ॲक्सेसरीबद्दल एक ओळ येथे येईल.' } },
+      { code: 'A8', name: { en: 'Accessory 8', mr: 'ॲक्सेसरी ८' }, price: 880, image: '',
+        desc: { en: 'Dummy description — one line about this accessory goes here.', mr: 'नमुना वर्णन — या ॲक्सेसरीबद्दल एक ओळ येथे येईल.' } },
+];
+
+/* The order and titles of the sections on the homepage. */
+const SECTIONS = [
+  { id: 'sets',        motif: 'set',      items: SETS,
+    label: { en: 'Full Sets', mr: 'पूर्ण सेट' },
+    sub:   { en: 'Necklace, earrings, bangles & accessory together', mr: 'हार, झुमके, बांगड्या व ॲक्सेसरी एकत्र' } },
+  { id: 'necklaces',   motif: 'necklace', items: NECKLACES,
+    label: { en: 'Necklaces', mr: 'हार' },
+    sub:   { en: 'Haar, Saaj & Thushi', mr: 'हार, साज आणि ठुशी' } },
+  { id: 'earrings',    motif: 'jhumka',   items: EARRINGS,
+    label: { en: 'Earrings', mr: 'झुमके व कानातले' },
+    sub:   { en: 'Jhumkas & Bugadi', mr: 'झुमके आणि बुगडी' } },
+  { id: 'bangles',     motif: 'bangle',   items: BANGLES,
+    label: { en: 'Bangles', mr: 'बांगड्या व कडे' },
+    sub:   { en: 'Kadas & Patlya', mr: 'कडे आणि पाटल्या' } },
+  { id: 'accessories', motif: 'tikka',    items: ACCESSORIES,
+    label: { en: 'Other Accessories', mr: 'इतर ॲक्सेसरीज' },
+    sub:   { en: 'Nath, Tikka, Kamarpatta & more', mr: 'नथ, टिक्का, कंबरपट्टा आणि बरेच काही' } },
+];
+
+/* All interface text, in both languages. */
+const STR = {
+  en: {
+    announce: 'To place orders, call/WhatsApp:',
+    backBtn: 'Go back',
+    switchTo: 'View in Marathi', switchSub: 'मराठीत पहा', switchLabel: 'View this page in Marathi',
+    bioTitle: 'Meet the Artisan',
+    bio: `For over two decades, I have been shaping jewellery by hand from my home studio — threading pearls, setting kundan, and finishing every piece with patience and care. Inspired by Maharashtra's timeless traditions, I make each design in small batches, with love, for the moments you'll remember forever.`,
+    collections: 'Explore the Collections',
+    hintTap: 'Tap any piece to see its details & price',
+    hintSwipe: 'Swipe sideways to see more',
+    jumpTo: 'Jump to',
+    count: n => `${n} pieces`,
+    productNo: 'Product No.',
+    setPrice: 'Full set price',
+    back: 'Back to Collections',
+    order: 'Order on WhatsApp',
+    orderSet: 'Order Full Set on WhatsApp',
+    add: 'Add to Shortlist', added: 'Added to Shortlist',
+    addShort: 'Add', addedShort: 'Added',
+    shortlist: 'Shortlist',
+    individually: "Don't want the full set?",
+    individuallySub: 'Order pieces individually',
+    separately: (a, b) => `Bought separately: ${a} · You save ${b} with the full set`,
+    piecesHint: 'Add the pieces you like, then send your shortlist on WhatsApp.',
+    viewShortlist: 'View my Shortlist',
+    more: c => `More ${c}`,
+    kind: { necklace: 'Necklace', earrings: 'Earrings', bangles: 'Bangles', accessory: 'Accessory' },
+    shortlistTitle: 'My Shortlist',
+    shortlistSub: 'Your saved pieces. Send the list on WhatsApp to order or ask questions.',
+    emptyShortlist: 'Your shortlist is empty. Tap “Add to Shortlist” on any piece to save it here.',
+    browse: 'Browse Collections',
+    total: 'Total',
+    remove: 'Remove',
+    sendShortlist: 'Send my Shortlist on WhatsApp',
+    clear: 'Clear shortlist',
+    toastAdded: 'Added to your shortlist ♡',
+    toastRemoved: 'Removed from shortlist',
+    partOf: s => `Part of ${s}`,
+    waOrder: (name, code, p) => `Hello! I would like to order ${name} (Product No. ${code}, ${p}).`,
+    waList: (brand, lines, total) => `Hello! I'm interested in these pieces from ${brand}:\n${lines}\nTotal: ${total}`,
+    rights: 'Handcrafted with love',
+  },
+  mr: {
+    announce: 'ऑर्डर देण्यासाठी कॉल / व्हॉट्सॲप करा:',
+    backBtn: 'मागे जा',
+    switchTo: 'View in English', switchSub: 'इंग्रजीत पहा', switchLabel: 'View this page in English',
+    bioTitle: 'कलाकाराची ओळख',
+    bio: `गेली वीस वर्षे मी माझ्या घरच्या छोट्याशा कार्यशाळेत हाताने दागिने घडवत आहे — मोती ओवणे, कुंदन जडवणे आणि प्रत्येक दागिन्याला संयमाने व काळजीने पूर्णत्व देणे. महाराष्ट्राच्या पारंपरिक सौंदर्याने प्रेरित होऊन मी प्रत्येक डिझाइन मोजक्या संख्येत, प्रेमाने तयार करते — तुमच्या आयुष्यातील अविस्मरणीय क्षणांसाठी.`,
+    collections: 'आमचे संग्रह पहा',
+    hintTap: 'तपशील व किंमत पाहण्यासाठी दागिन्यावर टॅप करा',
+    hintSwipe: 'आणखी पाहण्यासाठी बाजूला सरकवा',
+    jumpTo: 'थेट पहा',
+    count: n => `${n} दागिने`,
+    productNo: 'उत्पादन क्र.',
+    setPrice: 'पूर्ण सेटची किंमत',
+    back: 'संग्रहाकडे परत जा',
+    order: 'व्हॉट्सॲपवर ऑर्डर करा',
+    orderSet: 'पूर्ण सेट व्हॉट्सॲपवर ऑर्डर करा',
+    add: 'यादीत जोडा', added: 'यादीत जोडले',
+    addShort: 'जोडा', addedShort: 'जोडले',
+    shortlist: 'माझी यादी',
+    individually: 'पूर्ण सेट नको?',
+    individuallySub: 'प्रत्येक दागिना स्वतंत्रपणे मागवा',
+    separately: (a, b) => `स्वतंत्रपणे घेतल्यास: ${a} · पूर्ण सेटमध्ये ${b} ची बचत`,
+    piecesHint: 'आवडलेले दागिने यादीत जोडा आणि यादी व्हॉट्सॲपवर पाठवा.',
+    viewShortlist: 'माझी यादी पहा',
+    more: c => `आणखी ${c}`,
+    kind: { necklace: 'हार', earrings: 'झुमके', bangles: 'बांगड्या', accessory: 'ॲक्सेसरी' },
+    shortlistTitle: 'माझी यादी',
+    shortlistSub: 'तुम्ही निवडलेले दागिने. ऑर्डर किंवा चौकशीसाठी ही यादी व्हॉट्सॲपवर पाठवा.',
+    emptyShortlist: 'तुमची यादी रिकामी आहे. कोणत्याही दागिन्यावर “यादीत जोडा” दाबा.',
+    browse: 'संग्रह पहा',
+    total: 'एकूण',
+    remove: 'काढा',
+    sendShortlist: 'माझी यादी व्हॉट्सॲपवर पाठवा',
+    clear: 'यादी रिकामी करा',
+    toastAdded: 'तुमच्या यादीत जोडले ♡',
+    toastRemoved: 'यादीतून काढले',
+    partOf: s => `${s} चा भाग`,
+    waOrder: (name, code, p) => `नमस्कार! मला ${name} (उत्पादन क्र. ${code}, ${p}) ऑर्डर करायचे आहे.`,
+    waList: (brand, lines, total) => `नमस्कार! मला ${brand} मधील हे दागिने हवे आहेत:\n${lines}\nएकूण: ${total}`,
+    rights: 'प्रेमाने हाताने घडवलेले',
+  }
+};
+
+/* ==========================================================================
+   Below this line: rendering & navigation (no edits needed)
+   ========================================================================== */
+
+/* ---------- Helpers ---------- */
+const L = (obj, lang) => (obj && (obj[lang] || obj.en)) || '';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const price = n => '₹' + Number(n).toLocaleString('en-IN');
+const telLink = () => 'tel:' + CONFIG.phoneDisplay.replace(/[^\d+]/g, '');
+const waLink = msg => `https://wa.me/${CONFIG.whatsapp}` + (msg ? `?text=${encodeURIComponent(msg)}` : '');
+
+/* ---------- Product index: every code (S1, N3, SN2 …) → its details ---------- */
+const KIND_MOTIF = { necklace: 'necklace', earrings: 'jhumka', bangles: 'bangle', accessory: 'tikka' };
+const INDEX = {};
+SECTIONS.forEach(sec => sec.items.forEach((item, i) => {
+  INDEX[item.code] = { item, section: sec, motif: sec.motif, tint: i, top: true };
+  (item.parts || []).forEach((part, j) => {
+    INDEX[part.code] = { item: part, section: sec, motif: KIND_MOTIF[part.kind] || 'necklace', tint: j, top: false, parent: item };
+  });
+}));
+
+/* ---------- Decorative SVGs (no external images → nothing can break) ---------- */
+const GOLD = '#D4AF37', GOLD_D = '#A8831F', GOLD_S = '#E9D48B', WINE = '#581845';
+
+function mandala(size = 400, op = .22) {
+  let s = '';
+  for (let i = 0; i < 24; i++) s += `<ellipse cx="200" cy="95" rx="16" ry="78" transform="rotate(${i*15} 200 200)"/>`;
+  for (let i = 0; i < 12; i++) s += `<ellipse cx="200" cy="140" rx="12" ry="42" transform="rotate(${i*30+15} 200 200)"/>`;
+  for (let i = 0; i < 36; i++) { const a = i*10*Math.PI/180; s += `<circle cx="${(200+190*Math.cos(a)).toFixed(1)}" cy="${(200+190*Math.sin(a)).toFixed(1)}" r="2.4" fill="${GOLD}"/>`; }
+  return `<svg viewBox="0 0 400 400" width="${size}" height="${size}" fill="none" stroke="${GOLD}" stroke-width="1" opacity="${op}" aria-hidden="true">
+    ${s}<circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="176"/><circle cx="200" cy="200" r="36"/><circle cx="200" cy="200" r="20" fill="${GOLD}" fill-opacity=".35"/></svg>`;
+}
+
+function necklaceInner(g) {
+  let beads = '';
+  for (let i = 0; i <= 16; i++) {
+    const t = i/16, x = (1-t)*(1-t)*24 + 2*(1-t)*t*60 + t*t*96, y = (1-t)*(1-t)*30 + 2*(1-t)*t*104 + t*t*30;
+    beads += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%2?2.2:3.4}" fill="${i%2?'#fff':g}" stroke="${GOLD_D}" stroke-width=".6"/>`;
+  }
+  return `<path d="M24 30 Q60 104 96 30" fill="none" stroke="${GOLD_D}" stroke-width=".8"/>${beads}
+    <path d="M60 70 l8 10 -8 14 -8 -14z" fill="${g}" stroke="${GOLD_D}" stroke-width=".8"/>
+    <circle cx="60" cy="81" r="3" fill="${WINE}"/>
+    <circle cx="60" cy="99" r="2.6" fill="#fff" stroke="${GOLD_D}" stroke-width=".6"/>`;
+}
+function jhumkaOne(cx, g) {
+  let drops = '';
+  for (let i = 0; i < 7; i++) { const x = cx-15+i*5; drops += `<line x1="${x}" y1="74" x2="${x}" y2="82" stroke="${GOLD_D}" stroke-width=".6"/><circle cx="${x}" cy="84" r="2" fill="#fff" stroke="${GOLD_D}" stroke-width=".5"/>`; }
+  return `<circle cx="${cx}" cy="28" r="7" fill="${g}" stroke="${GOLD_D}" stroke-width=".7"/><circle cx="${cx}" cy="28" r="2.6" fill="${WINE}"/>
+    <line x1="${cx}" y1="35" x2="${cx}" y2="44" stroke="${GOLD_D}" stroke-width="1.2"/>
+    <path d="M${cx-17} 74 Q${cx-17} 44 ${cx} 44 Q${cx+17} 44 ${cx+17} 74 Z" fill="${g}" stroke="${GOLD_D}" stroke-width=".8"/>
+    <path d="M${cx-12} 68 Q${cx} 54 ${cx+12} 68" fill="none" stroke="${WINE}" stroke-width="1" opacity=".6"/>${drops}`;
+}
+function bangleInner(g) {
+  let dots = '';
+  for (let i = 0; i < 20; i++) { const a = i*18*Math.PI/180; dots += `<circle cx="${(52+30*Math.cos(a)).toFixed(1)}" cy="${(64+30*Math.sin(a)).toFixed(1)}" r="1.5" fill="#fff"/>`; }
+  return `<circle cx="70" cy="56" r="30" fill="none" stroke="${g}" stroke-width="7"/>
+    <circle cx="70" cy="56" r="30" fill="none" stroke="${WINE}" stroke-width=".8" opacity=".35"/>
+    <circle cx="52" cy="64" r="30" fill="none" stroke="${g}" stroke-width="7"/>${dots}`;
+}
+function tikkaInner(g) {
+  let chain = '';
+  for (let y = 14; y <= 46; y += 6) chain += `<circle cx="60" cy="${y}" r="${y % 12 === 2 ? 2.6 : 1.8}" fill="${y % 12 === 2 ? '#fff' : g}" stroke="${GOLD_D}" stroke-width=".5"/>`;
+  return `<path d="M60 12 Q40 16 26 32 M60 12 Q80 16 94 32" fill="none" stroke="${GOLD_D}" stroke-width="1" stroke-dasharray="2 2.5"/>
+    <circle cx="26" cy="32" r="2.4" fill="#fff" stroke="${GOLD_D}" stroke-width=".5"/><circle cx="94" cy="32" r="2.4" fill="#fff" stroke="${GOLD_D}" stroke-width=".5"/>
+    ${chain}
+    <circle cx="60" cy="62" r="12" fill="${g}" stroke="${GOLD_D}" stroke-width=".8"/>
+    <circle cx="60" cy="62" r="5" fill="${WINE}"/>
+    <circle cx="60" cy="62" r="8.5" fill="none" stroke="#fff" stroke-width=".8" stroke-dasharray="1.5 2"/>
+    <path d="M60 76 Q71 90 60 102 Q49 90 60 76z" fill="${g}" stroke="${GOLD_D}" stroke-width=".8"/>
+    <circle cx="52" cy="104" r="2" fill="#fff" stroke="${GOLD_D}" stroke-width=".5"/><circle cx="60" cy="108" r="2.4" fill="#fff" stroke="${GOLD_D}" stroke-width=".5"/><circle cx="68" cy="104" r="2" fill="#fff" stroke="${GOLD_D}" stroke-width=".5"/>`;
+}
+
+let motifUid = 0; // every drawing gets its own gold-gradient id, so hidden screens can't break it
+function motifSVG(type) {
+  const gid = `g-${type}-${++motifUid}`;
+  const g = `url(#${gid})`;
+  const defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${GOLD_S}"/><stop offset=".5" stop-color="${GOLD}"/><stop offset="1" stop-color="${GOLD_D}"/></linearGradient></defs>`;
+  let inner;
+  if (type === 'necklace') inner = necklaceInner(g);
+  else if (type === 'jhumka') inner = jhumkaOne(36, g) + jhumkaOne(84, g);
+  else if (type === 'bangle') inner = bangleInner(g);
+  else if (type === 'tikka') inner = tikkaInner(g);
+  else /* set */ inner = `<g transform="translate(15 18) scale(.75)">${necklaceInner(g)}</g>
+      <g transform="translate(2 8) scale(.5)">${jhumkaOne(36, g)}</g>
+      <g transform="translate(58 8) scale(.5)">${jhumkaOne(84, g)}</g>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${defs}${inner}</svg>`;
+}
+
+const TINTS = [
+  'from-[#FBF5E9] to-[#F1E4C9]',
+  'from-[#F8EDEF] to-[#EED7DD]',
+  'from-[#F5F0E6] to-[#E8DCC4]',
+];
+
+function productImage(entry, big) {
+  const it = entry.item;
+  if (it.image) return `<img src="${esc(it.image)}" alt="${esc(it.name.en)}" loading="lazy" class="w-full h-full object-cover" />`;
+  return `<div class="w-full h-full bg-gradient-to-br ${TINTS[entry.tint % 3]} grid place-items-center relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 opacity-60 pointer-events-none">${mandala(big ? 260 : 140, .25)}</div>
+      <div class="w-[68%] relative drop-shadow-[0_6px_10px_rgba(88,24,69,.18)]">${motifSVG(entry.motif)}</div>
+    </div>`;
+}
+
+function artisanPortrait(lang) {
+  const inner = CONFIG.artisanPhoto
+    ? `<img src="${esc(CONFIG.artisanPhoto)}" alt="${esc(L(CONFIG.artisanName, lang))}" class="w-full h-full object-cover" />`
+    : `<svg viewBox="0 0 200 200" class="w-full h-full" aria-hidden="true">
+        <defs><linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3ECDF"/><stop offset="1" stop-color="#E6D3B3"/></linearGradient></defs>
+        <rect width="200" height="200" fill="url(#pbg)"/>
+        <path d="M100 52c-22 0-36 16-36 38 0 10 3 19 8 26-4 6-6 12-6 12h68s-2-6-6-12c5-7 8-16 8-26 0-22-14-38-36-38z" fill="${WINE}" opacity=".85"/>
+        <circle cx="100" cy="92" r="27" fill="#C9A27E"/>
+        <circle cx="100" cy="80" r="2.4" fill="#B3122E"/>
+        <path d="M44 200c4-38 28-58 56-58s52 20 56 58z" fill="${WINE}"/>
+        <path d="M70 152q30 26 60 0" fill="none" stroke="${GOLD}" stroke-width="3"/>
+        <circle cx="100" cy="166" r="5" fill="${GOLD}"/>
+      </svg>`;
+  return `<div class="relative mx-auto w-36 h-36 sm:w-44 sm:h-44">
+      <div class="absolute -inset-6 spin-slow pointer-events-none">${mandala('100%', .35)}</div>
+      <div class="absolute inset-0 rounded-full p-[3px] bg-gradient-to-br from-gold-soft via-gold to-gold-deep shadow-[0_18px_40px_-14px_rgba(88,24,69,.5)]">
+        <div class="w-full h-full rounded-full overflow-hidden ring-4 ring-ivory">${inner}</div>
+      </div>
+    </div>`;
+}
+
+/* ---------- Icons ---------- */
+const ICON = {
+  phone: `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>`,
+  chat:  `<svg viewBox="0 0 24 24" class="w-4 h-4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2.1-5.5A8.5 8.5 0 1121 11.5z"/></svg>`,
+  arrow: `<svg viewBox="0 0 24 24" class="w-4 h-4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+  back:  `<svg viewBox="0 0 24 24" class="w-4 h-4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>`,
+  left:  `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>`,
+  right: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>`,
+  x:     `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+  tap:   `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V11m0-.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4.3 15a1.5 1.5 0 012.4-1.8L9 15"/></svg>`,
+  swipe: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>`,
+  globe: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>`,
+  lotus: `<svg viewBox="0 0 40 20" class="w-8 h-4" width="32" height="16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M20 18C14 14 13 7 20 2c7 5 6 12 0 16zM20 18c-6 0-13-3-15-9 7-1 12 3 15 9zM20 18c6 0 13-3 15-9-7-1-12 3-15 9z"/></svg>`,
+};
+const heart = (filled, size = 18) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.4-4.5-9.5-9.1C1 8.1 3.2 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 2.9 1.5-1.8 3-2.9 5.1-2.9 3.7 0 5.9 3.6 4.4 6.9-2.1 4.6-9.5 9.1-9.5 9.1z"/></svg>`;
+
+/* ==========================================================================
+   Everything that touches the page runs only after the DOM is fully loaded.
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', function () {
+
+  const el = {
+    welcome:   document.getElementById('view-welcome'),
+    site:      document.getElementById('view-site'),
+    topbar:    document.getElementById('site-topbar'),
+    home:      document.getElementById('view-home'),
+    product:   document.getElementById('view-product'),
+    shortlist: document.getElementById('view-shortlist'),
+    footer:    document.getElementById('site-footer'),
+    toast:     document.getElementById('toast'),
+  };
+  const missing = Object.keys(el).filter(k => !el[k]);
+  if (missing.length) { console.error('Missing page sections:', missing); return; }
+
+  function setVisible(node, visible) {
+    node.classList.toggle('is-hidden', !visible);
+    node.style.display = visible ? '' : 'none';
+    node.setAttribute('aria-hidden', visible ? 'false' : 'true');
+  }
+
+  /* ---------- App state ---------- */
+  const state = { view: 'welcome', lang: 'en', code: null };
+  let returnTo = null;   // product to scroll back to when returning to the collections
+
+  /* ---------- Shortlist (saved on this phone, so it survives a refresh) ---------- */
+  const SL_KEY = 'sankrant-saaj-shortlist';
+  let shortlist = [];
+  try { shortlist = (JSON.parse(localStorage.getItem(SL_KEY)) || []).filter(c => INDEX[c]); } catch (e) { shortlist = []; }
+  const inShortlist = code => shortlist.includes(code);
+  function saveShortlist() { try { localStorage.setItem(SL_KEY, JSON.stringify(shortlist)); } catch (e) {} }
+
+  let toastTimer;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.style.opacity = '1';
+    el.toast.style.transform = 'translate(-50%, 0)';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.toast.style.opacity = '0'; el.toast.style.transform = 'translate(-50%, 12px)'; }, 1800);
+  }
+
+  /* Shortlist button, in two sizes. Re-drawn in place when tapped. */
+  function slButton(code, size) {
+    const s = STR[state.lang], on = inShortlist(code);
+    if (size === 'large') {
+      return `<button type="button" data-action="toggle-shortlist" data-code="${code}" data-size="large" aria-pressed="${on}"
+        class="w-full rounded-2xl py-3.5 px-4 font-semibold text-[15px] flex items-center justify-center gap-2 border-2 transition
+        ${on ? 'bg-wine border-wine text-gold-soft' : 'bg-white border-wine text-wine hover:bg-wine/5'}">
+        ${heart(on)}<span>${on ? s.added : s.add}</span></button>`;
+    }
+    return `<button type="button" data-action="toggle-shortlist" data-code="${code}" data-size="small" aria-pressed="${on}"
+      class="shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-medium border transition
+      ${on ? 'bg-wine border-wine text-gold-soft' : 'bg-white border-wine/40 text-wine hover:border-wine'}">
+      ${heart(on, 14)}<span>${on ? s.addedShort : s.addShort}</span></button>`;
+  }
+
+  function updateBadge(animate) {
+    document.querySelectorAll('[data-sl-badge]').forEach(b => {
+      b.textContent = shortlist.length;
+      b.style.display = shortlist.length ? '' : 'none';
+      if (animate) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+    });
+    document.querySelectorAll('[data-sl-heart]').forEach(h => { h.innerHTML = heart(shortlist.length > 0, 20); });
+  }
+
+  function toggleShortlist(code) {
+    if (!INDEX[code]) return;
+    const s = STR[state.lang];
+    if (inShortlist(code)) { shortlist = shortlist.filter(c => c !== code); toast(s.toastRemoved); }
+    else { shortlist.push(code); toast(s.toastAdded); }
+    saveShortlist();
+    if (state.view === 'shortlist') renderShortlist(state.lang, false);
+    else document.querySelectorAll(`[data-action="toggle-shortlist"][data-code="${code}"]`).forEach(b => {
+      b.outerHTML = slButton(code, b.getAttribute('data-size'));
+    });
+    updateBadge(true);
+  }
+
+  /* ---------- 1. Welcome ---------- */
+  function renderWelcome() {
+    el.welcome.innerHTML = `
+      <div class="absolute inset-0 grid place-items-center pointer-events-none">
+        <div class="spin-slow w-[150vw] max-w-[820px]">${mandala('100%', .16)}</div>
+      </div>
+      <div class="absolute inset-3 sm:inset-6 border border-gold/40 rounded-[28px] pointer-events-none"></div>
+      <div class="absolute inset-5 sm:inset-8 border border-gold/20 rounded-[22px] pointer-events-none"></div>
+
+      <div class="relative z-10 w-full max-w-md text-center stagger">
+        <div class="mx-auto w-20 h-20 rounded-full grid place-items-center border border-gold/70 bg-wine-dark/40 shadow-[0_0_40px_rgba(212,175,55,.25)]">
+          <span class="font-serif text-4xl gold-text font-bold leading-none">${esc(CONFIG.brand.en.charAt(0))}</span>
+        </div>
+
+        <h1 class="mt-6 font-serif text-5xl sm:text-6xl font-bold gold-text shimmer leading-tight">${esc(CONFIG.brand.en)}</h1>
+        <p class="font-serif text-2xl text-gold-soft/90 mt-1" lang="mr">${esc(CONFIG.brand.mr)}</p>
+
+        <div class="divider my-6 text-gold/80"><span>${ICON.lotus}</span></div>
+
+        <p class="text-ivory/85 text-[15px] tracking-wide">${esc(CONFIG.tagline.en)}</p>
+        <p class="text-ivory/70 text-[15px] mt-1" lang="mr">${esc(CONFIG.tagline.mr)}</p>
+
+        <div class="mt-10 flex flex-col gap-4">
+          <button type="button" data-action="open-home" data-lang="en" id="btn-enter-en"
+            class="btn-gold w-full rounded-2xl px-6 py-4 font-semibold text-[16px] tracking-wide flex items-center justify-center gap-2">
+            Click here to open page in English ${ICON.arrow}
+          </button>
+          <button type="button" data-action="open-home" data-lang="mr" id="btn-enter-mr"
+            class="btn-ghost-gold w-full rounded-2xl px-6 py-3.5 flex flex-col items-center justify-center">
+            <span class="text-[18px] font-semibold" lang="mr">मराठीत उघडा</span>
+            <span class="text-[12px] text-ivory/60 tracking-wide">Open page in Marathi</span>
+          </button>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- Sticky top bar + footer ---------- */
+  function renderShell(lang) {
+    const s = STR[lang];
+    el.topbar.innerHTML = `
+      <div class="bg-wine-dark text-ivory">
+        <div class="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+        <div class="max-w-5xl mx-auto px-3 py-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[12.5px] sm:text-sm text-center">
+          <span class="text-ivory/85">${s.announce}</span>
+          <a href="${telLink()}" class="inline-flex items-center gap-1 font-semibold text-gold-soft tracking-wide underline-offset-4 hover:underline">${ICON.phone}${esc(CONFIG.phoneDisplay)}</a>
+        </div>
+      </div>
+      <div class="bg-ivory/95 backdrop-blur border-b border-gold/30 shadow-[0_6px_18px_-12px_rgba(88,24,69,.35)]">
+        <div class="max-w-5xl mx-auto px-2.5 sm:px-4 py-2 flex items-center gap-2">
+          <button type="button" data-action="go-back" aria-label="${s.backBtn}"
+            class="shrink-0 w-10 h-10 grid place-items-center rounded-full bg-wine text-gold-soft shadow-[0_6px_14px_-6px_rgba(88,24,69,.6)] active:scale-95 transition">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" data-action="go-home" class="min-w-0 flex-1 font-serif text-[18px] min-[400px]:text-[21px] sm:text-2xl font-bold gold-text shimmer leading-[1.05] py-1 text-left">${esc(L(CONFIG.brand, lang))}</button>
+
+          <button type="button" data-action="open-shortlist" aria-label="${s.shortlist}"
+            class="relative shrink-0 flex flex-col items-center justify-center rounded-xl border border-wine/25 bg-white text-wine px-2.5 py-1 min-w-[52px] hover:border-wine transition ${state.view === 'shortlist' ? 'ring-2 ring-gold' : ''}">
+            <span data-sl-heart>${heart(shortlist.length > 0, 20)}</span>
+            <span class="text-[10.5px] font-medium leading-tight mt-0.5">${s.shortlist}</span>
+            <span data-sl-badge class="absolute -top-1.5 -right-1.5 min-w-[19px] h-[19px] px-1 rounded-full bg-wine text-gold-soft text-[10.5px] font-semibold grid place-items-center border-2 border-ivory" style="${shortlist.length ? '' : 'display:none'}">${shortlist.length}</span>
+          </button>
+
+          <button type="button" data-action="switch-lang" aria-label="${s.switchLabel}"
+            class="btn-gold shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 min-[420px]:pl-2.5 min-[420px]:pr-3.5 py-1.5 text-left">
+            <span class="hidden min-[420px]:block">${ICON.globe}</span>
+            <span class="flex flex-col leading-tight">
+              <span class="text-[13px] font-semibold whitespace-nowrap">${s.switchTo}</span>
+              <span class="text-[10.5px] opacity-80" lang="${lang === 'en' ? 'mr' : 'en'}">${s.switchSub}</span>
+            </span>
+          </button>
+        </div>
+      </div>`;
+
+    el.footer.innerHTML = `
+      <div class="mt-16 bg-wine-dark text-ivory/80 safe-bottom">
+        <div class="h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+        <div class="max-w-5xl mx-auto px-6 pt-10 text-center">
+          <div class="text-gold flex justify-center mb-3">${ICON.lotus}</div>
+          <div class="font-serif text-2xl gold-text font-semibold">${esc(L(CONFIG.brand, lang))}</div>
+          <p class="mt-1 text-sm text-ivory/70">${esc(L(CONFIG.tagline, lang))}</p>
+          <div class="mt-5 flex flex-wrap justify-center gap-3">
+            <a href="${telLink()}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold/50 text-gold-soft text-sm">${ICON.phone}${esc(CONFIG.phoneDisplay)}</a>
+            <a href="${waLink()}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-wine-dark text-sm font-medium">${ICON.chat}WhatsApp</a>
+          </div>
+          <p class="mt-8 text-xs text-ivory/50">© ${new Date().getFullYear()} ${esc(L(CONFIG.brand, lang))} · ${s.rights}</p>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- A swipeable row of product tiles ---------- */
+  function tile(code, lang, opts = {}) {
+    const entry = INDEX[code];
+    return `
+      <button type="button" data-action="open-product" data-code="${code}" ${opts.id ? `id="tile-${code}"` : ''}
+        class="group snap-start shrink-0 w-[40%] min-[480px]:w-[30%] sm:w-44 text-left">
+        <span class="relative block aspect-square rounded-2xl overflow-hidden border ${opts.current ? 'border-wine border-2' : 'border-gold/30'} bg-white shadow-[0_10px_24px_-18px_rgba(88,24,69,.55)] transition group-hover:-translate-y-1 group-active:scale-[.97]">
+          ${productImage(entry, false)}
+          <span class="absolute top-1.5 left-1.5 text-[10px] font-semibold tracking-[.1em] px-1.5 py-0.5 rounded-full bg-wine/90 text-gold-soft">${code}</span>
+          ${inShortlist(code) ? `<span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-white/90 text-wine grid place-items-center">${heart(true, 13)}</span>` : ''}
+        </span>
+        <span class="block mt-2 px-0.5 text-[13.5px] font-medium text-charcoal leading-snug truncate">${esc(L(entry.item.name, lang))}</span>
+      </button>`;
+  }
+
+  function row(sec, lang, opts = {}) {
+    return `
+      <div class="relative">
+        <div data-scroller="${sec.id}${opts.suffix || ''}" class="no-scrollbar flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 px-4 pb-3 pt-1 max-w-5xl mx-auto">
+          ${sec.items.map(it => tile(it.code, lang, { id: opts.ids, current: it.code === opts.current })).join('')}
+          <span class="shrink-0 w-1" aria-hidden="true"></span>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- 2. Home: bio + the five swipeable collections ---------- */
+  function renderHome(lang) {
+    const s = STR[lang];
+    const chips = SECTIONS.map(sec => `
+      <button type="button" data-action="jump" data-sec="${sec.id}"
+        class="shrink-0 rounded-full border border-gold/50 bg-white px-3.5 py-1.5 text-[13px] text-wine hover:bg-gold/10 transition">${esc(L(sec.label, lang))}</button>`).join('');
+
+    const sections = SECTIONS.map(sec => `
+      <section id="sec-${sec.id}" class="collection-section mt-10">
+        <div class="max-w-5xl mx-auto px-4 mb-3">
+          <div class="flex items-center gap-3">
+            <h3 class="font-serif text-[26px] sm:text-3xl font-semibold text-wine leading-tight">${esc(L(sec.label, lang))}</h3>
+            <span class="shrink-0 inline-flex items-center gap-1.5">
+              <button type="button" data-action="scroll-row" data-row="${sec.id}" data-dir="-1" aria-label="Scroll left" class="w-8 h-8 grid place-items-center rounded-full border border-wine/25 bg-white text-wine shadow-sm active:scale-90 transition disabled:opacity-30" disabled>${ICON.left}</button>
+              <button type="button" data-action="scroll-row" data-row="${sec.id}" data-dir="1" aria-label="Scroll right" class="w-8 h-8 grid place-items-center rounded-full border border-wine/25 bg-white text-wine shadow-sm active:scale-90 transition disabled:opacity-30">${ICON.right}</button>
+            </span>
+          </div>
+          <div class="flex items-baseline justify-between gap-3 mt-0.5">
+            <p class="text-[12.5px] text-charcoal/60">${esc(L(sec.sub, lang))}</p>
+            <span class="shrink-0 text-[11.5px] text-gold-deep whitespace-nowrap">${s.count(sec.items.length)}</span>
+          </div>
+        </div>
+        ${row(sec, lang, { ids: true })}
+      </section>`).join('');
+
+    el.home.innerHTML = `
+      <div class="view-enter">
+        <section class="max-w-2xl mx-auto px-5 pt-8 text-center">
+          ${artisanPortrait(lang)}
+          <p class="mt-10 text-[11px] uppercase tracking-[.3em] text-gold-deep">${s.bioTitle}</p>
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-wine mt-2 leading-tight">${esc(L(CONFIG.artisanName, lang))}</h1>
+          <div class="divider my-5 max-w-[220px] mx-auto"><span>${ICON.lotus}</span></div>
+          <p class="text-[15.5px] leading-relaxed text-charcoal/80">${esc(s.bio)}</p>
+        </section>
+
+        <section class="mt-14">
+          <div class="max-w-2xl mx-auto px-4 text-center">
+            <h2 class="font-serif text-3xl sm:text-4xl text-wine font-semibold">${s.collections}</h2>
+            <div class="mt-4 inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-4 rounded-2xl bg-cream/70 border border-gold/30 px-4 py-2.5 text-[13px] text-charcoal/75">
+              <span class="inline-flex items-center gap-1.5"><span class="text-gold-deep">${ICON.tap}</span>${s.hintTap}</span>
+              <span class="hidden sm:block text-gold">·</span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-gold-deep">${ICON.swipe}</span>${s.hintSwipe}</span>
+            </div>
+          </div>
+          <div class="no-scrollbar mt-5 flex gap-2 overflow-x-auto px-4 max-w-5xl mx-auto sm:justify-center">${chips}</div>
+          ${sections}
+        </section>
+      </div>`;
+  }
+
+  /* ---------- 3. Product / full-set detail ---------- */
+  function renderProduct(lang, code) {
+    const s = STR[lang];
+    const entry = INDEX[code], it = entry.item, sec = entry.section;
+    const isSet = !!it.parts;
+    const name = L(it.name, lang);
+
+    let setBlock = '';
+    if (isSet) {
+      const separate = it.parts.reduce((t, p) => t + p.price, 0);
+      const rows = it.parts.map(p => {
+        const pe = INDEX[p.code];
+        return `
+          <li class="flex items-center gap-3 py-3 border-b border-gold/20 last:border-0">
+            <span class="shrink-0 w-14 h-14 rounded-xl overflow-hidden border border-gold/25">${productImage(pe, false)}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[10.5px] uppercase tracking-[.14em] text-gold-deep">${s.kind[p.kind] || ''} · ${p.code}</span>
+              <span class="block text-[14.5px] font-medium text-charcoal leading-snug truncate">${esc(L(p.name, lang))}</span>
+              <span class="block text-[15px] font-semibold text-wine">${price(p.price)}</span>
+            </span>
+            ${slButton(p.code, 'small')}
+          </li>`;
+      }).join('');
+      setBlock = `
+        <div class="mt-8 rounded-3xl border border-gold/40 bg-white p-4 sm:p-6 shadow-[0_14px_36px_-26px_rgba(88,24,69,.55)]">
+          <h2 class="font-serif text-2xl font-semibold text-wine leading-tight">${s.individually}</h2>
+          <p class="text-[14px] text-charcoal/70">${s.individuallySub}</p>
+          <ul class="mt-2">${rows}</ul>
+          ${separate > it.price ? `<p class="mt-3 text-[12.5px] text-charcoal/60 bg-cream/60 rounded-xl px-3 py-2">${s.separately(price(separate), price(separate - it.price))}</p>` : ''}
+          <p class="mt-3 text-[13px] text-charcoal/70">${s.piecesHint}</p>
+          <button type="button" data-action="open-shortlist" class="mt-3 inline-flex items-center gap-2 text-[14px] font-medium text-wine underline underline-offset-4 decoration-gold">${heart(false, 16)}${s.viewShortlist}</button>
+        </div>`;
+    }
+
+    el.product.innerHTML = `
+      <section class="view-enter max-w-5xl mx-auto px-4 pt-4">
+        <button type="button" data-action="back-to-collections"
+          class="inline-flex items-center gap-2 text-sm font-medium text-wine border border-wine/20 bg-white rounded-full px-4 py-2 shadow-sm hover:border-gold transition">
+          ${ICON.back}${s.back}
+        </button>
+
+        <div class="mt-5 grid md:grid-cols-2 gap-6 md:gap-10 items-start">
+          <div class="relative aspect-square rounded-3xl overflow-hidden border border-gold/30 shadow-[0_18px_40px_-24px_rgba(88,24,69,.55)] w-full max-w-md mx-auto md:max-w-none">
+            ${productImage(entry, true)}
+          </div>
+
+          <div>
+            <p class="text-[11px] uppercase tracking-[.26em] text-gold-deep">${esc(L(sec.label, lang))}</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-wine mt-1 leading-tight">${esc(name)}</h1>
+            <p class="mt-3 inline-flex items-center gap-2 rounded-full bg-wine/5 border border-wine/15 px-3 py-1 text-[13px] text-charcoal/80">
+              ${s.productNo} <span class="font-semibold text-wine tracking-wider">${code}</span>
+            </p>
+
+            ${isSet ? `<p class="mt-5 text-[12px] uppercase tracking-[.18em] text-charcoal/55">${s.setPrice}</p>` : ''}
+            <p class="${isSet ? 'mt-0.5' : 'mt-5'} text-3xl font-semibold text-wine">${price(it.price)}</p>
+
+            <p class="mt-4 text-[15.5px] leading-relaxed text-charcoal/75">${esc(L(it.desc, lang))}</p>
+
+            <div class="mt-6 flex flex-col gap-3">
+              ${slButton(code, 'large')}
+              <a href="${waLink(s.waOrder(name, code, price(it.price)))}" target="_blank" rel="noopener"
+                 class="btn-gold w-full rounded-2xl py-3.5 px-4 font-semibold text-[15px] flex items-center justify-center gap-2">
+                ${ICON.chat}${isSet ? s.orderSet : s.order}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        ${setBlock}
+
+        <div class="mt-12 -mx-4">
+          <div class="px-4 max-w-5xl mx-auto mb-3 flex items-center gap-3">
+            <h2 class="font-serif text-2xl font-semibold text-wine leading-tight">${s.more(esc(L(sec.label, lang)))}</h2>
+            <span class="shrink-0 inline-flex items-center gap-1.5">
+              <button type="button" data-action="scroll-row" data-row="${sec.id}-more" data-dir="-1" aria-label="Scroll left" class="w-8 h-8 grid place-items-center rounded-full border border-wine/25 bg-white text-wine shadow-sm active:scale-90 transition disabled:opacity-30" disabled>${ICON.left}</button>
+              <button type="button" data-action="scroll-row" data-row="${sec.id}-more" data-dir="1" aria-label="Scroll right" class="w-8 h-8 grid place-items-center rounded-full border border-wine/25 bg-white text-wine shadow-sm active:scale-90 transition disabled:opacity-30">${ICON.right}</button>
+            </span>
+          </div>
+          ${row(sec, lang, { current: code, suffix: '-more' })}
+        </div>
+      </section>`;
+  }
+
+  /* ---------- 4. Shortlist ---------- */
+  function renderShortlist(lang, animate = true) {
+    const s = STR[lang];
+    let body;
+    if (!shortlist.length) {
+      body = `
+        <div class="mt-8 rounded-3xl border border-dashed border-gold/60 bg-white p-8 text-center">
+          <div class="mx-auto w-14 h-14 rounded-full bg-cream grid place-items-center text-wine">${heart(false, 26)}</div>
+          <p class="mt-4 text-[15px] text-charcoal/70">${s.emptyShortlist}</p>
+          <button type="button" data-action="go-home" class="btn-gold mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium">${s.browse} ${ICON.arrow}</button>
+        </div>`;
+    } else {
+      const total = shortlist.reduce((t, c) => t + INDEX[c].item.price, 0);
+      const lines = shortlist.map(c => `• ${c} – ${L(INDEX[c].item.name, lang)} – ${price(INDEX[c].item.price)}`).join('\n');
+      const items = shortlist.map(c => {
+        const e = INDEX[c];
+        const sub = e.top ? L(e.section.label, lang) : s.partOf(L(e.parent.name, lang));
+        const thumb = `<span class="block w-16 h-16 rounded-xl overflow-hidden border border-gold/25">${productImage(e, false)}</span>`;
+        return `
+          <li class="flex items-center gap-3 py-3 border-b border-gold/20 last:border-0">
+            ${e.top ? `<button type="button" data-action="open-product" data-code="${c}" class="shrink-0">${thumb}</button>`
+                    : `<button type="button" data-action="open-product" data-code="${e.parent.code}" class="shrink-0">${thumb}</button>`}
+            <span class="min-w-0 flex-1">
+              <span class="block text-[10.5px] uppercase tracking-[.14em] text-gold-deep truncate">${c} · ${esc(sub)}</span>
+              <span class="block text-[15px] font-medium text-charcoal leading-snug truncate">${esc(L(e.item.name, lang))}</span>
+              <span class="block text-[15px] font-semibold text-wine">${price(e.item.price)}</span>
+            </span>
+            <button type="button" data-action="toggle-shortlist" data-code="${c}" aria-label="${s.remove}"
+              class="shrink-0 inline-flex items-center gap-1 rounded-full border border-wine/25 px-2.5 py-1.5 text-[12px] text-wine hover:border-wine">${ICON.x}<span class="hidden min-[380px]:inline">${s.remove}</span></button>
+          </li>`;
+      }).join('');
+      body = `
+        <div class="mt-6 rounded-3xl border border-gold/40 bg-white p-4 sm:p-6 shadow-[0_14px_36px_-26px_rgba(88,24,69,.55)]">
+          <ul>${items}</ul>
+          <div class="mt-3 pt-3 border-t-2 border-gold/40 flex items-center justify-between">
+            <span class="text-[13px] uppercase tracking-[.18em] text-charcoal/60">${s.total} (${shortlist.length})</span>
+            <span class="text-2xl font-semibold text-wine">${price(total)}</span>
+          </div>
+        </div>
+        <div class="mt-5 flex flex-col gap-3">
+          <a href="${waLink(s.waList(L(CONFIG.brand, lang), lines, price(total)))}" target="_blank" rel="noopener"
+             class="btn-gold w-full rounded-2xl py-3.5 px-4 font-semibold text-[15px] flex items-center justify-center gap-2">${ICON.chat}${s.sendShortlist}</a>
+          <button type="button" data-action="go-home" class="w-full rounded-2xl py-3 px-4 font-medium text-[15px] border-2 border-wine text-wine bg-white">${s.browse}</button>
+          <button type="button" data-action="clear-shortlist" class="mx-auto mt-1 text-[13px] text-charcoal/55 underline underline-offset-4">${s.clear}</button>
+        </div>`;
+    }
+    el.shortlist.innerHTML = `
+      <section class="${animate ? 'view-enter ' : ''}max-w-2xl mx-auto px-4 pt-6">
+        <div class="text-center">
+          <div class="text-gold flex justify-center">${ICON.lotus}</div>
+          <h1 class="font-serif text-4xl font-semibold text-wine mt-1">${s.shortlistTitle}</h1>
+          <p class="mt-2 text-[14px] text-charcoal/65">${s.shortlistSub}</p>
+        </div>
+        ${body}
+      </section>`;
+  }
+
+  /* ---------- The one function that decides what is on screen ---------- */
+  function render() {
+    const lang = state.lang === 'mr' ? 'mr' : 'en';
+    if (state.view === 'product' && !(INDEX[state.code] && INDEX[state.code].top)) state.view = 'home';
+
+    document.documentElement.lang = state.view === 'welcome' ? 'en' : lang;
+
+    if (state.view === 'welcome') {
+      renderWelcome();
+      document.title = `${CONFIG.brand.en} · Handcrafted Jewellery`;
+      setVisible(el.welcome, true);
+      setVisible(el.site, false);
+      return;
+    }
+
+    renderShell(lang);
+    if (state.view === 'home') {
+      renderHome(lang);
+      document.title = `${L(CONFIG.brand, lang)} · ${L(CONFIG.tagline, lang)}`;
+    } else if (state.view === 'product') {
+      renderProduct(lang, state.code);
+      document.title = `${state.code} · ${L(INDEX[state.code].item.name, lang)} · ${L(CONFIG.brand, lang)}`;
+    } else {
+      renderShortlist(lang);
+      document.title = `${STR[lang].shortlistTitle} · ${L(CONFIG.brand, lang)}`;
+    }
+    setVisible(el.welcome, false);
+    setVisible(el.site, true);
+    setVisible(el.home, state.view === 'home');
+    setVisible(el.product, state.view === 'product');
+    setVisible(el.shortlist, state.view === 'shortlist');
+    requestAnimationFrame(updateAllArrows);
+  }
+
+  /* After returning to the collections, bring the last-viewed piece back into view. */
+  function restoreScroll() {
+    if (state.view === 'home' && returnTo) {
+      const t = document.getElementById('tile-' + returnTo);
+      returnTo = null;
+      if (t) { try { t.scrollIntoView({ block: 'center', inline: 'center' }); } catch (e) {} return true; }
+    }
+    return false;
+  }
+
+  /* ---------- Navigation through real browser history ----------
+     Every screen has its own address (#/en, #/en/p/N1, #/en/shortlist …) and every
+     change of screen is a real history step. So the iPhone edge-swipe, the Android
+     back button and the browser's Back/Forward all move through the site naturally. */
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+
+  function stateToHash(st) {
+    if (st.view === 'welcome') return '#/';
+    if (st.view === 'product') return `#/${st.lang}/p/${st.code}`;
+    if (st.view === 'shortlist') return `#/${st.lang}/shortlist`;
+    return '#/' + st.lang;
+  }
+  function currentHash() {
+    let hh = '';
+    try { hh = window.location.hash || ''; } catch (e) {}
+    return (hh === '' || hh === '#') ? '#/' : hh;
+  }
+  function hashToState(hash) {
+    const parts = (hash || currentHash()).replace(/^#\/?/, '').split('/').filter(Boolean);
+    const lang = parts[0];
+    if (lang !== 'en' && lang !== 'mr') return { view: 'welcome', lang: 'en', code: null };
+    if (parts[1] === 'p' && INDEX[parts[2]] && INDEX[parts[2]].top) return { view: 'product', lang, code: parts[2] };
+    if (parts[1] === 'shortlist') return { view: 'shortlist', lang, code: null };
+    return { view: 'home', lang, code: null };
+  }
+
+  const visited = [];          // our own record of the screens visited (for the ‹ back button)
+  const scrollMemory = {};     // where each screen was scrolled to, so Back returns to the same spot
+  let shownHash = null;        // the screen currently on display
+  let pending = null;          // a navigation we started and are waiting to see happen
+  let pendingTimer = null;
+  let hashWorks = false;       // becomes true once this browser has shown it supports history steps
+
+  function show(hash, opts) {
+    const prev = { view: state.view, code: state.code };
+    if (shownHash) { try { scrollMemory[shownHash] = window.scrollY; } catch (e) {} }
+
+    // Keep our visited list in step with the browser's history
+    if (visited.length > 1 && visited[visited.length - 2] === hash) visited.pop();
+    else if (visited[visited.length - 1] !== hash) visited.push(hash);
+
+    Object.assign(state, hashToState(hash));
+    shownHash = hash;
+    if (opts.external && state.view === 'home' && prev.view === 'product') returnTo = prev.code;
+    render();
+
+    if (opts.keepScroll) return;
+    if (opts.external && scrollMemory[hash] != null && !(state.view === 'home' && returnTo)) {
+      const y = scrollMemory[hash];
+      requestAnimationFrame(() => { try { window.scrollTo(0, y); } catch (e) {} });
+      returnTo = null;
+      return;
+    }
+    if (!restoreScroll()) { try { window.scrollTo(0, 0); } catch (e) {} }
+  }
+
+  function navigate(next, opts = {}) {
+    const target = stateToHash(Object.assign({}, state, next));
+    if (target === currentHash()) { show(target, opts); return; }
+    pending = { hash: target, opts };
+    try { window.location.hash = target; } catch (e) {}
+    // Safety net: if this viewer doesn't allow address changes, switch screens anyway.
+    clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(() => {
+      if (pending && pending.hash === target) { const p = pending; pending = null; show(p.hash, p.opts); }
+    }, 120);
+  }
+
+  window.addEventListener('hashchange', function () {
+    hashWorks = true;
+    const hash = currentHash();
+    if (pending && pending.hash === hash) {             // a step we started
+      const p = pending; pending = null; clearTimeout(pendingTimer);
+      show(hash, p.opts);
+    } else if (hash !== shownHash) {                     // back swipe / back button / forward
+      show(hash, { external: true });
+    }
+  });
+
+  /* The ‹ button: behaves exactly like the phone's own Back. */
+  function goBack() {
+    if (hashWorks && visited.length > 1) {
+      const before = currentHash();
+      try { history.back(); } catch (e) {}
+      setTimeout(() => { if (currentHash() === before) goUp(); }, 250);
+    } else {
+      goUp();
+    }
+  }
+  /* If there is no earlier screen (e.g. someone opened a product link directly), go one level up. */
+  function goUp() {
+    if (state.view === 'product') { returnTo = state.code; navigate({ view: 'home', code: null }); }
+    else if (state.view === 'shortlist') navigate({ view: 'home', code: null });
+    else navigate({ view: 'welcome', code: null });
+  }
+
+  /* Grey out a row's ‹ › arrows when it is already at the start / end. */
+  function updateArrows(scroller) {
+    const id = scroller.getAttribute('data-scroller');
+    const atStart = scroller.scrollLeft <= 4;
+    const atEnd = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4;
+    document.querySelectorAll(`[data-action="scroll-row"][data-row="${id}"]`).forEach(b => {
+      b.disabled = b.getAttribute('data-dir') === '-1' ? atStart : atEnd;
+    });
+  }
+  function updateAllArrows() { document.querySelectorAll('[data-scroller]').forEach(updateArrows); }
+  document.addEventListener('scroll', function (e) {
+    if (e.target && e.target.getAttribute && e.target.hasAttribute('data-scroller')) updateArrows(e.target);
+  }, true);
+  window.addEventListener('resize', updateAllArrows);
+
+  /* ---------- One click listener for every button on every screen ---------- */
+  document.addEventListener('click', function (e) {
+    const target = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!target) return;
+    e.preventDefault();
+    const action = target.getAttribute('data-action');
+    const code = target.getAttribute('data-code');
+
+    switch (action) {
+      case 'go-back':
+        goBack(); break;
+      case 'open-home':
+        navigate({ view: 'home', lang: target.getAttribute('data-lang') || 'en', code: null }); break;
+      case 'go-home':
+        returnTo = null; navigate({ view: 'home', code: null }); break;
+      case 'back-to-collections':
+        returnTo = state.code; navigate({ view: 'home', code: null }); break;
+      case 'open-product':
+        if (INDEX[code] && INDEX[code].top) navigate({ view: 'product', code }); break;
+      case 'open-shortlist':
+        navigate({ view: 'shortlist', code: null }); break;
+      case 'switch-lang':
+        navigate({ lang: state.lang === 'en' ? 'mr' : 'en' }, { keepScroll: true }); break;
+      case 'toggle-shortlist':
+        toggleShortlist(code); break;
+      case 'clear-shortlist':
+        shortlist = []; saveShortlist(); renderShortlist(state.lang, false); updateBadge(false); break;
+      case 'jump': {
+        const sec = document.getElementById('sec-' + target.getAttribute('data-sec'));
+        if (sec) { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { sec.scrollIntoView(); } }
+        break;
+      }
+      case 'scroll-row': {
+        const r = document.querySelector(`[data-scroller="${target.getAttribute('data-row')}"]`);
+        if (r) {
+          // Move by whole tiles so the row always stops neatly on a picture
+          const tileW = r.firstElementChild ? r.firstElementChild.getBoundingClientRect().width + 12 : r.clientWidth * 0.8;
+          const step = Math.max(tileW, Math.floor((r.clientWidth - 32) / tileW) * tileW);
+          r.scrollBy({ left: Number(target.getAttribute('data-dir')) * step, behavior: 'smooth' });
+        }
+        break;
+      }
+    }
+  });
+
+  /* ---------- First paint ---------- */
+  show(currentHash(), {});
+});
+</script>
+</body>
+</html>
