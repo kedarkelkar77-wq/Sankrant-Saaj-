@@ -369,6 +369,25 @@ const STR = {
     toastAdded: 'Added to your shortlist ♡',
     toastRemoved: 'Removed from shortlist',
     partOf: s => `Part of ${s}`,
+    toOrder: 'To order, add pieces to your Shortlist and send them all together from there.',
+    goShortlist: 'Go to Shortlist',
+    placeOrder: 'Place order on WhatsApp',
+    formTitle: 'Your details',
+    formSub: 'Your order and these details go to us on WhatsApp in one message.',
+    firstName: 'First name', lastName: 'Last name',
+    phone: 'Phone number', phoneHint: '10-digit mobile number',
+    howGet: 'How would you like to receive it?',
+    delivery: 'Home delivery', deliveryNote: 'Extra charges for delivery may apply.',
+    pickup: "I'll pick it up myself",
+    address: 'Delivery address (optional; you can also share it on WhatsApp)',
+    sendOrder: 'Send order on WhatsApp',
+    formFoot: 'WhatsApp opens with your order ready. Press Send there to place it.',
+    errName: 'Please enter your first and last name.',
+    errPhone: 'Please enter a valid 10-digit mobile number.',
+    errGet: 'Please choose home delivery or pick-up.',
+    opened: 'WhatsApp should now be open with your order. Press Send there to place it.',
+    openAgain: "WhatsApp didn't open? Tap here.",
+    waOrderMsg: (c, lines, total, n) => `Hello! New order from the Sankrant Saaj website.\n\nName: ${c.first} ${c.last}\nPhone: ${c.phone}\n${c.getit === 'delivery' ? `Home delivery (delivery charges may apply)${c.address ? `\nAddress: ${c.address}` : ''}` : 'Pick-up: I will collect it myself'}\n\nItems (${n}):\n${lines}\nTotal: ${total}`,
     waOrder: (name, code, p) => `Hello! I would like to order ${name} (Product No. ${code}, ${p}).`,
     waList: (brand, lines, total) => `Hello! I'm interested in these pieces from ${brand}:\n${lines}\nTotal: ${total}`,
     rights: 'Handcrafted with love',
@@ -410,6 +429,25 @@ const STR = {
     toastAdded: 'तुमच्या यादीत जोडले ♡',
     toastRemoved: 'यादीतून काढले',
     partOf: s => `${s} चा भाग`,
+    toOrder: 'ऑर्डर करण्यासाठी दागिने तुमच्या यादीत जोडा आणि यादीतूनच सगळे एकत्र पाठवा.',
+    goShortlist: 'माझी यादी',
+    placeOrder: 'व्हॉट्सॲपवर ऑर्डर द्या',
+    formTitle: 'तुमची माहिती',
+    formSub: 'तुमची ऑर्डर आणि ही माहिती आम्हाला व्हॉट्सॲपवर एकाच मेसेजमध्ये येईल.',
+    firstName: 'नाव', lastName: 'आडनाव',
+    phone: 'फोन नंबर', phoneHint: '१० अंकी मोबाईल नंबर',
+    howGet: 'दागिने कसे हवे आहेत?',
+    delivery: 'घरपोच डिलिव्हरी', deliveryNote: 'डिलिव्हरीसाठी अतिरिक्त शुल्क लागू शकते.',
+    pickup: 'मी स्वतः येऊन घेईन',
+    address: 'डिलिव्हरीचा पत्ता (ऐच्छिक; व्हॉट्सॲपवरही कळवू शकता)',
+    sendOrder: 'व्हॉट्सॲपवर ऑर्डर पाठवा',
+    formFoot: 'तुमची ऑर्डर तयार असलेले व्हॉट्सॲप उघडेल. ऑर्डर देण्यासाठी तिथे Send दाबा.',
+    errName: 'कृपया तुमचे नाव आणि आडनाव लिहा.',
+    errPhone: 'कृपया योग्य १० अंकी मोबाईल नंबर लिहा.',
+    errGet: 'कृपया घरपोच डिलिव्हरी किंवा स्वतः घेणे निवडा.',
+    opened: 'तुमची ऑर्डर व्हॉट्सॲपमध्ये उघडली असेल. ऑर्डर देण्यासाठी तिथे Send दाबा.',
+    openAgain: 'व्हॉट्सॲप उघडले नाही? इथे दाबा.',
+    waOrderMsg: (c, lines, total, n) => `नमस्कार! संक्रांत साज वेबसाइटवरून नवीन ऑर्डर.\n\nनाव: ${c.first} ${c.last}\nफोन: ${c.phone}\n${c.getit === 'delivery' ? `घरपोच डिलिव्हरी (डिलिव्हरी शुल्क लागू शकते)${c.address ? `\nपत्ता: ${c.address}` : ''}` : 'स्वतः येऊन घेईन'}\n\nदागिने (${n}):\n${lines}\nएकूण: ${total}`,
     waOrder: (name, code, p) => `नमस्कार! मला ${name} (उत्पादन क्र. ${code}, ${p}) ऑर्डर करायचे आहे.`,
     waList: (brand, lines, total) => `नमस्कार! मला ${brand} मधील हे दागिने हवे आहेत:\n${lines}\nएकूण: ${total}`,
     rights: 'प्रेमाने हाताने घडवलेले',
@@ -862,10 +900,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
             <div class="mt-6 flex flex-col gap-3">
               ${slButton(code, 'large')}
-              <a href="${waLink(s.waOrder(name, code, price(it.price)))}" target="_blank" rel="noopener"
-                 class="btn-gold w-full rounded-2xl py-3.5 px-4 font-semibold text-[15px] flex items-center justify-center gap-2">
-                ${ICON.chat}${isSet ? s.orderSet : s.order}
-              </a>
+              <div class="rounded-2xl bg-cream/70 border border-gold/35 px-4 py-3 flex items-center justify-between gap-3">
+                <span class="text-[14px] text-charcoal/80 leading-snug">${s.toOrder}</span>
+                <button type="button" data-action="open-shortlist"
+                  class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-wine text-gold-soft px-4 py-2.5 text-[13.5px] font-semibold">${s.goShortlist} ${ICON.arrow}</button>
+              </div>
             </div>
           </div>
         </div>
@@ -885,7 +924,75 @@ document.addEventListener('DOMContentLoaded', function () {
       </section>`;
   }
 
-  /* ---------- 4. Shortlist ---------- */
+  /* ---------- 4. Shortlist + order form ---------- */
+  let orderOpen = false;
+  const CUST_KEY = 'sankrant-saaj-customer';
+  function savedCustomer() { try { return JSON.parse(localStorage.getItem(CUST_KEY)) || {}; } catch (e) { return {}; } }
+
+  function orderForm(lang) {
+    const s = STR[lang], c = savedCustomer();
+    const field = 'w-full rounded-xl border border-wine/25 bg-white px-3.5 py-3 text-[16px] text-charcoal focus:border-wine focus:outline-none focus:ring-2 focus:ring-gold/40';
+    const opt = (val, title, note) => `
+      <label class="flex items-start gap-3 rounded-xl border border-wine/20 bg-white p-3.5 cursor-pointer has-[:checked]:border-wine has-[:checked]:bg-wine/[.04]">
+        <input type="radio" name="getit" value="${val}" ${c.getit === val ? 'checked' : ''} class="mt-1 w-5 h-5 shrink-0 accent-[#581845]">
+        <span class="min-w-0"><span class="block text-[15px] font-medium text-charcoal">${title}</span>
+        ${note ? `<span class="block text-[12.5px] text-gold-deep mt-0.5">${note}</span>` : ''}</span>
+      </label>`;
+    return `
+      <form id="order-form" novalidate class="rounded-3xl border border-gold/40 bg-white p-4 sm:p-6 shadow-[0_14px_36px_-26px_rgba(88,24,69,.55)]">
+        <h2 class="font-serif text-2xl font-semibold text-wine leading-tight">${s.formTitle}</h2>
+        <p class="text-[13.5px] text-charcoal/65 mt-1">${s.formSub}</p>
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <label class="block min-w-0"><span class="block text-[13px] font-medium text-charcoal/80 mb-1">${s.firstName}</span>
+            <input name="first" autocomplete="given-name" value="${esc(c.first || '')}" class="${field}"></label>
+          <label class="block min-w-0"><span class="block text-[13px] font-medium text-charcoal/80 mb-1">${s.lastName}</span>
+            <input name="last" autocomplete="family-name" value="${esc(c.last || '')}" class="${field}"></label>
+        </div>
+        <label class="block mt-3"><span class="block text-[13px] font-medium text-charcoal/80 mb-1">${s.phone}</span>
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="${s.phoneHint}" value="${esc(c.phone || '')}" class="${field}"></label>
+        <fieldset class="mt-4">
+          <legend class="text-[13px] font-medium text-charcoal/80 mb-2">${s.howGet}</legend>
+          <div class="grid gap-2.5">
+            ${opt('delivery', s.delivery, s.deliveryNote)}
+            ${opt('pickup', s.pickup, '')}
+          </div>
+        </fieldset>
+        <label id="addr-wrap" class="block mt-3 ${c.getit === 'delivery' ? '' : 'is-hidden'}"><span class="block text-[13px] font-medium text-charcoal/80 mb-1">${s.address}</span>
+          <textarea name="address" rows="2" autocomplete="street-address" class="${field}">${esc(c.address || '')}</textarea></label>
+        <p id="order-err" role="alert" class="mt-3 text-[13.5px] text-[#B3122E] font-medium"></p>
+        <button type="submit" class="btn-gold mt-2 w-full rounded-2xl py-3.5 px-4 font-semibold text-[15px] flex items-center justify-center gap-2">${ICON.chat}${s.sendOrder}</button>
+        <p class="mt-2 text-[12.5px] text-charcoal/55 text-center">${s.formFoot}</p>
+        <div id="order-done" class="is-hidden mt-3 rounded-xl bg-cream/70 border border-gold/35 p-3 text-[13.5px] text-charcoal/80"></div>
+      </form>`;
+  }
+
+  function phoneOk(raw) {
+    let d = String(raw).replace(/\D/g, '');
+    if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    return d.length === 10 ? `+91 ${d.slice(0, 5)} ${d.slice(5)}` : null;
+  }
+
+  function submitOrder(form) {
+    const s = STR[state.lang], lang = state.lang;
+    const f = new FormData(form);
+    const first = String(f.get('first') || '').trim(), last = String(f.get('last') || '').trim();
+    const phone = phoneOk(f.get('phone') || ''), getit = f.get('getit'), address = String(f.get('address') || '').trim();
+    const err = form.querySelector('#order-err');
+    const problem = !first || !last ? s.errName : !phone ? s.errPhone : !getit ? s.errGet : '';
+    err.textContent = problem;
+    if (problem) return;
+    try { localStorage.setItem(CUST_KEY, JSON.stringify({ first, last, phone: String(f.get('phone')).trim(), getit, address })); } catch (e) {}
+    const total = shortlist.reduce((t, c) => t + INDEX[c].item.price, 0);
+    const lines = shortlist.map(c => `• ${c} – ${L(INDEX[c].item.name, lang)} – ${price(INDEX[c].item.price)}`).join('\n');
+    const url = waLink(s.waOrderMsg({ first, last, phone, getit, address }, lines, price(total), shortlist.length));
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    const done = form.querySelector('#order-done');
+    done.innerHTML = `${s.opened} <a href="${url}" target="_blank" rel="noopener" class="font-semibold text-wine underline">${s.openAgain}</a>`;
+    done.classList.remove('is-hidden');
+  }
+
   function renderShortlist(lang, animate = true) {
     const s = STR[lang];
     let body;
@@ -925,8 +1032,8 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
         </div>
         <div class="mt-5 flex flex-col gap-3">
-          <a href="${waLink(s.waList(L(CONFIG.brand, lang), lines, price(total)))}" target="_blank" rel="noopener"
-             class="btn-gold w-full rounded-2xl py-3.5 px-4 font-semibold text-[15px] flex items-center justify-center gap-2">${ICON.chat}${s.sendShortlist}</a>
+          ${orderOpen ? orderForm(lang) : `<button type="button" data-action="open-order-form"
+             class="btn-gold w-full rounded-2xl py-3.5 px-4 font-semibold text-[15px] flex items-center justify-center gap-2">${ICON.chat}${s.placeOrder}</button>`}
           <button type="button" data-action="go-home" class="w-full rounded-2xl py-3 px-4 font-medium text-[15px] border-2 border-wine text-wine bg-white">${s.browse}</button>
           <button type="button" data-action="clear-shortlist" class="mx-auto mt-1 text-[13px] text-charcoal/55 underline underline-offset-4">${s.clear}</button>
         </div>`;
@@ -1122,6 +1229,10 @@ document.addEventListener('DOMContentLoaded', function () {
         navigate({ lang: state.lang === 'en' ? 'mr' : 'en' }, { keepScroll: true }); break;
       case 'toggle-shortlist':
         toggleShortlist(code); break;
+      case 'open-order-form':
+        orderOpen = true; renderShortlist(state.lang, false);
+        requestAnimationFrame(() => { const f = document.getElementById('order-form'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+        break;
       case 'clear-shortlist':
         shortlist = []; saveShortlist(); renderShortlist(state.lang, false); updateBadge(false); break;
       case 'jump': {
@@ -1139,6 +1250,17 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         break;
       }
+    }
+  });
+
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'order-form') { e.preventDefault(); submitOrder(e.target); }
+  });
+  document.addEventListener('change', function (e) {
+    const errEl = document.getElementById('order-err'); if (errEl && e.target.closest && e.target.closest('#order-form')) errEl.textContent = '';
+    if (e.target && e.target.name === 'getit') {
+      const w = document.getElementById('addr-wrap');
+      if (w) w.classList.toggle('is-hidden', e.target.value !== 'delivery');
     }
   });
 
